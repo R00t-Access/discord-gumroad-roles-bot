@@ -6,7 +6,7 @@ const REASON_MESSAGES = {
   invalid: 'That license key is not valid for this product.',
   refunded: 'That purchase was refunded, so the license is no longer valid.',
   disputed: 'That purchase was disputed or charged back, so the license is no longer valid.',
-  subscription_ended: 'The membership for that license has ended or was cancelled.',
+  subscription_ended: 'The membership for that license has ended.',
   error: 'Could not reach Gumroad to check that license. Try again in a minute.',
 };
 
@@ -18,7 +18,7 @@ function evaluateVerifyResponse(status, body) {
   const purchase = body.purchase || {};
   if (purchase.refunded === true) return { valid: false, reason: 'refunded' };
   if (purchase.disputed === true || purchase.chargebacked === true) return { valid: false, reason: 'disputed' };
-  if (purchase.subscription_ended_at || purchase.subscription_cancelled_at || purchase.subscription_failed_at) {
+  if (purchase.subscription_ended_at || purchase.subscription_failed_at) {
     return { valid: false, reason: 'subscription_ended' };
   }
   return {

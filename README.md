@@ -4,7 +4,7 @@ Buyers run `/verify <license_key>` in Discord; the bot checks the key with Gumro
 
 **No coding required.** Configure via `.env` and `config.json`.
 
-> RootBench **Lite** (free, MIT) — one Gumroad product → one role. Need multiple products, automatic role removal on refund/chargeback/cancel, SQLite, and Docker deploys? See the Pro edition on RootBench.
+> RootBench **Lite** (free, MIT) — one Gumroad product → one role. Need multiple products, automatic role removal on refund/chargeback/subscription end, SQLite, and Docker deploys? See the Pro edition on RootBench.
 >
 > Not affiliated with or endorsed by Discord Inc. or Gumroad.
 
@@ -15,7 +15,7 @@ Buyers run `/verify <license_key>` in Discord; the bot checks the key with Gumro
 | `/verify license_key:` | Verifies the key and assigns the configured role (replies are ephemeral) |
 | `/unverify` | Removes your own verified role |
 
-A license is accepted only if Gumroad returns success **and** the purchase is not refunded, disputed, or charged back, and the membership (if any) has not ended, been cancelled, or failed to renew. Keys already used by another member are rejected.
+A license is accepted only if Gumroad returns success **and** the purchase is not refunded, disputed, or charged back, and the membership (if any) has not ended or failed to renew. A membership that was **cancelled** but has not ended yet is still valid, so the buyer keeps the role until the paid period ends. Keys already used by another member are rejected.
 
 Lite has no webhook listener: roles are **not** removed automatically when a purchase is refunded later.
 

@@ -26,8 +26,8 @@ describe('evaluateVerifyResponse', () => {
     assert.equal(evaluateVerifyResponse(200, { success: true, purchase: { ...okPurchase, chargebacked: true } }).reason, 'disputed');
   });
 
-  it('rejects ended, cancelled and failed subscriptions', () => {
-    for (const field of ['subscription_ended_at', 'subscription_cancelled_at', 'subscription_failed_at']) {
+  it('rejects ended and failed subscriptions', () => {
+    for (const field of ['subscription_ended_at', 'subscription_failed_at']) {
       const r = evaluateVerifyResponse(200, { success: true, purchase: { ...okPurchase, [field]: '2026-01-01T00:00:00Z' } });
       assert.equal(r.reason, 'subscription_ended', field);
     }
@@ -36,6 +36,25 @@ describe('evaluateVerifyResponse', () => {
   it('treats null subscription timestamps as active', () => {
     const purchase = { ...okPurchase, subscription_ended_at: null, subscription_cancelled_at: null, subscription_failed_at: null };
     assert.equal(evaluateVerifyResponse(200, { success: true, purchase }).valid, true);
+  });
+
+  it('accepts a cancelled subscription that has not ended yet', () => {
+    const purchase = { ...okPurchase, subscription_cancelled_at: '2026-01-01T00:00:00Z', subscription_ended_at: null, subscription_failed_at: null };
+    const r = evaluateVerifyResponse(200, { success: true, purchase });
+    assert.equal(r.valid, true);
+    assert.equal(r.reason, 'ok');
+  });
+
+  it('rejects a cancelled subscription once it has ended or failed', () => {
+    for (const field of ['subscription_ended_at', 'subscription_failed_at']) {
+      const r = evaluateVerifyResponse(200, { success: true, purchase: { ...okPurchase, subscription_cancelled_at: 'x', [field]: 'y' } });
+      assert.equal(r.reason, 'subscription_ended', field);
+    }
+  });
+
+  it('still rejects a cancelled subscription that was refunded or disputed', () => {
+    assert.equal(evaluateVerifyResponse(200, { success: true, purchase: { ...okPurchase, subscription_cancelled_at: 'x', refunded: true } }).reason, 'refunded');
+    assert.equal(evaluateVerifyResponse(200, { success: true, purchase: { ...okPurchase, subscription_cancelled_at: 'x', chargebacked: true } }).reason, 'disputed');
   });
 
   it('maps 404 and success=false to invalid, other statuses to error', () => {
