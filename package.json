@@ -1,0 +1,20 @@
+{
+  "name": "discord-gumroad-roles-bot",
+  "version": "1.0.0",
+  "description": "RootBench Lite — verify a Gumroad license key with /verify and get a Discord role",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "node deploy-commands.js",
+    "check": "node --check index.js && node --check deploy-commands.js && node --check commands/verify.js && node --check commands/unverify.js && node --check utils/config.js && node --check utils/gumroad.js && node --check utils/roles.js && node --check utils/verifiedStore.js && node --check utils/log.js",
+    "test": "node --test test/gumroad.test.js test/verifiedStore.test.js test/roles.test.js"
+  },
+  "keywords": ["discord", "bot", "gumroad", "rootbench", "discord.js"],
+  "author": "RootBench / Root",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "discord.js": "^14.28.1",
+    "dotenv": "^16.4.7"
+  }
+}
