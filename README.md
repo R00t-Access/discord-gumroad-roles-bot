@@ -4,7 +4,7 @@ Buyers run `/verify <license_key>` in Discord; the bot checks the key with Gumro
 
 **No coding required.** Configure via `.env` and `config.json`.
 
-> RootBench **Lite** (free, MIT) — one Gumroad product → one role. Need multiple products, automatic role removal on refund/chargeback/subscription end, SQLite, and Docker deploys? See the Pro edition on RootBench.
+> RootBench **Lite** (free, MIT) — one Gumroad product → one role. Need multiple products, automatic role removal on refund/chargeback/subscription end, SQLite, and Docker deploys? See the [Pro edition on RootBench](https://rootbench.gumroad.com/l/yalkyf).
 >
 > Not affiliated with or endorsed by Discord Inc. or Gumroad.
 
@@ -18,6 +18,21 @@ Buyers run `/verify <license_key>` in Discord; the bot checks the key with Gumro
 A license is accepted only if Gumroad returns success **and** the purchase is not refunded, disputed, or charged back, and the membership (if any) has not ended or failed to renew. A membership that was **cancelled** but has not ended yet is still valid, so the buyer keeps the role until the paid period ends. Keys already used by another member are rejected.
 
 Lite has no webhook listener: roles are **not** removed automatically when a purchase is refunded later.
+
+## Lite vs. Pro
+
+| | Lite (this repo, free, MIT) | Pro |
+|---|---|---|
+| Gumroad products mapped to roles | One product → one role | Multiple products → different roles |
+| `/verify` license check via Gumroad's License API | Yes | Yes |
+| Cancelled membership | Key stays valid, buyer keeps the role until the paid period ends | Same: role is kept until the paid period ends |
+| Role removal after a later refund, dispute, chargeback, or ended subscription | Manual (no webhook listener) | Automatic |
+| Storage | Local JSON file | SQLite |
+| Deploy configs | Plain Node.js | Docker, docker-compose, Railway, and Render configs |
+
+**[Get Gumroad Roles Bot Pro — $29](https://rootbench.gumroad.com/l/yalkyf)**
+
+Browse the [full RootBench store](https://rootbench.gumroad.com/) or grab every Pro bot in the [All-Access 6-Bot Bundle — $39](https://rootbench.gumroad.com/l/mtlwwp).
 
 ## Setup
 
